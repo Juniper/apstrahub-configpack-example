@@ -15,6 +15,8 @@ then
   exit 1
 fi
 
+echo LICENSE_FILE found at $LICENSE_FILE
+
 # SHA-256 hash of MIT license with copyright line and blank lines removed
 EXPECTED_SHA256="12aff42bbcb24fe64b0ca46950fb0197dc82386b2dcf24ee47cf0de627992d3d"
 
@@ -27,6 +29,8 @@ then
   exit 2
 fi
 
+echo LICENSE_FILE hash is okay
+
 if printenv GITHUB_REPOSITORY_OWNER > /dev/null
 then
   if ! egrep "^Copyright \(c\) [0-9]+ $(printenv GITHUB_REPOSITORY_OWNER)$" "$LICENSE_FILE" > /dev/null
@@ -35,3 +39,5 @@ then
     exit 3
   fi
 fi
+
+echo LICENSE_FILE copyright header matches github repository owner

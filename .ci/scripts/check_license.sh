@@ -19,9 +19,9 @@ fi
 EXPECTED_SHA256="12aff42bbcb24fe64b0ca46950fb0197dc82386b2dcf24ee47cf0de627992d3d"
 
 # ignore any Copyright lines when calculating the license checksum
-ACTUAL_SHA256=$(egrep -v '^$|^Copyright' "$LICENSE_FILE" | shasum -a 256)
+ACTUAL_SHA256=$(egrep -v '^$|^Copyright' "$LICENSE_FILE" | shasum -a 256 | awk '{print $1}')
 
-if [[ ! "$EXPECTED_SHA256" == "$ACTUAL_SHA256"* ]]
+if [[ "$EXPECTED_SHA256" != "$ACTUAL_SHA256"* ]]
 then
   echo "$LICENSE_FILE might not be the MIT license"
   exit 2

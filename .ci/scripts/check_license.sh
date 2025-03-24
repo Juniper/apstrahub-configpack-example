@@ -4,7 +4,7 @@
 #  All rights reserved.
 #  SPDX-License-Identifier: MIT
 
-set -euf -o pipefail
+set -eufx -o pipefail
 
 GIT_ROOT="$(git rev-parse --show-toplevel)"
 LICENSE_FILE="${GIT_ROOT}/LICENSE.txt"
@@ -27,4 +27,11 @@ then
   exit 2
 fi
 
-printenv
+if printenv GITHUB_REPOSITORY_OWNER > /dev/null
+then
+  if ! egrep "^Copyright (c) [\d]+ $(printenv GITHUB_REPOSITORY_OWNER)$" "$LICENSE_FILE"
+  then
+    echo "$LICENSE_FILE must contain a line matching: 'Copyright (c) YYYY $(printenv GITHUB_REPOSITORY_OWNER)'"
+    exit 3
+  fi
+fi

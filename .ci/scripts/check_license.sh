@@ -7,12 +7,16 @@
 set -euf -o pipefail
 
 GIT_ROOT="$(git rev-parse --show-toplevel)"
-LICENSE_FILE="${GIT_ROOT}/LICENSE.txt"
+LICENSE_FILE="${GIT_ROOT}/LICENSE"
 
 if [ ! -r "$LICENSE_FILE" ]
 then
-  echo "$LICENSE_FILE not found"
-  exit 1
+  LICENSE_FILE="${LICENSE_FILE}.txt"
+    if [ ! -r "$LICENSE_FILE" ]
+    then
+      echo "$LICENSE_FILE not found"
+      exit 1
+  fi
 fi
 
 echo LICENSE_FILE found at $LICENSE_FILE

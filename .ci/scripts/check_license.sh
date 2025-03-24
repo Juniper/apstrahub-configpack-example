@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+
+#  Copyright (c) Juniper Networks, Inc., 2025-2025.
+#  All rights reserved.
+#  SPDX-License-Identifier: MIT
+
+set -euf -o pipefail
+
+GIT_ROOT="$(git rev-parse --show-toplevel)"
+LICENSE_FILE="${GIT_ROOT}/LICENSE.txt"
+
+if [ ! -r "$LICENSE_FILE" ]
+then
+  echo "$LICENSE_FILE not found"
+  exit 1
+fi
+
+# SHA-256 hash of MIT license with copyright line and blank lines removed
+EXPECTED_SHA256="12aff42bbcb24fe64b0ca46950fb0197dc82386b2dcf24ee47cf0de627992d3d"
+
+# ignore any Copyright lines when calculating the license checksum
+ACTUAL_SHA256=$(egrep -v '^$|^Copyright' "$LICENSE_FILE" | shasum -a 256)
+
+if [[ ! "$EXPECTED_SHA256" == "$ACTUAL_SHA256"* ]]
+then
+  echo "$LICENSE_FILE might not be the MIT license"
+  exit 2
+fi
+
+printenv

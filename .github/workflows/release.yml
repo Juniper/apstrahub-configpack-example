@@ -29,5 +29,13 @@ jobs:
         with:
           gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
           passphrase: ${{ secrets.PASSPHRASE }}
-
+      - name: Test env
+        run: |
+          printenv GITHUB_TOKEN | wc
+          printenv GPG_FINGERPRINT | wc
+          printenv GITHUB_TOKEN | md5
+          printenv GPG_FINGERPRINT | md5
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GPG_FINGERPRINT: ${{ steps.import_gpg.outputs.fingerprint }}
 

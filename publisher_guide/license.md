@@ -37,4 +37,4 @@ A _Choose a license template_ button will appear. Click it, select the MIT licen
 _Review and submit_ and then _Commit changes_.
 
 The canonical location of this file is:
-https://github.com/chrismarget-j/config-pack-example/blob/main/publisher_guide/README.md
+https://github.com/chrismarget-j/config-pack-example/blob/main/publisher_guide/license.md

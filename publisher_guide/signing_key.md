@@ -68,4 +68,4 @@ project.
     - Value: Your selected passphrase
 
 The canonical location of this file is:
-https://github.com/chrismarget-j/config-pack-example/blob/main/publisher_guide/README.md
+https://github.com/chrismarget-j/config-pack-example/blob/main/publisher_guide/signing_key.md

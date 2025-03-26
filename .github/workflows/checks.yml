@@ -11,10 +11,10 @@ jobs:
   license-file-check:
     runs-on: ubuntu-latest
     steps:
-      - name: Read me if there are errors!
-        run: echo "https://github.com/chrismarget-j/config-pack-example/blob/main/README.md"
       - name: Checkout
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Read me if there are errors!
+        run: tail -1 publisher_guide/license.md
       - name: Check license headers
         run: ./.ci/scripts/check_license.sh
   signing-key-check:
@@ -22,6 +22,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Read me if there are errors!
+        run: tail -1 publisher_guide/signing_key.md
       - name: Import signing key
         uses: crazy-max/ghaction-import-gpg@cb9bde2e2525e640591a934b1fd28eef1dcaf5e5 # v6.2.0
         id: import_gpg

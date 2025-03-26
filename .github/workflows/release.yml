@@ -38,4 +38,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GPG_FINGERPRINT: ${{ steps.signing_key.outputs.fingerprint }}
+      - name: export key
+        run: gpg --passphrase aaaaaaaa --pinentry-mode=loopback --armor --export-secret-key "Apstra Hub Publisher"
 

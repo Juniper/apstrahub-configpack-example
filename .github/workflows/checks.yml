@@ -2,7 +2,7 @@
 #  All rights reserved.
 #  SPDX-License-Identifier: MIT
 
-name: Check Licensees
+name: Checks
 
 on:
   push:
@@ -26,9 +26,11 @@ jobs:
         with:
           gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
           passphrase: ${{ secrets.PASSPHRASE }}
-#      - name: Sign test file
-#        run: |
-#          f=$(mktemp)
-##          gpg --default-key ${{ steps.import_gpg.outputs.fingerprint }} --sign $f
-#          gpg --default-key ${{ steps.import_gpg.outputs.fingerprint }} --passphrase '${{ secrets.PASSPHRASE }}' --pinentry-mode=loopback --sign $f
-#          ls -l $f*
+      - name: Sign test file
+        run: |
+          f=$(mktemp)
+          gpg --default-key ${{ steps.import_gpg.outputs.fingerprint }} --passphrase $PASSPHRASE --pinentry-mode=loopback --sign $f
+          ls -l $f*
+        env:
+          PASSPHRASE: ${{ secrets.PASSPHRASE }}
+

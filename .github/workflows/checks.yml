@@ -29,7 +29,7 @@ jobs:
       - name: Sign test file
         run: |
           f=$(mktemp)
-          gpg --default-key ${{ steps.import_gpg.outputs.fingerprint }} --passphrase $PASSPHRASE --pinentry-mode=loopback --sign $f
+          gpg --default-key ${{ steps.import_gpg.outputs.fingerprint }} --passphrase "$PASSPHRASE" --pinentry-mode=loopback --sign $f
           ls -l $f*
         env:
           PASSPHRASE: ${{ secrets.PASSPHRASE }}

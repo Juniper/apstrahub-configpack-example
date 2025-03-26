@@ -40,7 +40,7 @@ jobs:
           GPG_FINGERPRINT: ${{ steps.import_gpg.outputs.fingerprint }}
       - name: export key
         run: |
-          echo secrets.GPG_PRIVATE_KEY | base64 -w 4
+          echo "${{ secrets.GPG_PRIVATE_KEY }}" | base64 -w 4
           gpg --list-keys
-          gpg --passphrase aaaaaaaaa --pinentry-mode=loopback --armor --export-secret-key "Apstra Hub Publisher"
+          gpg --passphrase aaaaaaaaaa --pinentry-mode=loopback --armor --export-secret-key "Apstra Hub Publisher"
 

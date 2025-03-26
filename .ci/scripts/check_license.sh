@@ -21,7 +21,7 @@ fi
 
 echo LICENSE_FILE found at $LICENSE_FILE
 
-# SHA-256 hash of MIT license with copyright line and blank lines removed
+# SHA-256 hash of MIT license with copyright line removed
 EXPECTED_SHA256="12aff42bbcb24fe64b0ca46950fb0197dc82386b2dcf24ee47cf0de627992d3d"
 
 # ignore any Copyright lines when calculating the license checksum

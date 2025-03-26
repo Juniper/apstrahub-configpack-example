@@ -25,7 +25,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - name: Import signing key
         uses: crazy-max/ghaction-import-gpg@cb9bde2e2525e640591a934b1fd28eef1dcaf5e5 # v6.2.0
-        id: signing_key
+        id: import_gpg
         with:
           gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
           passphrase: ${{ secrets.PASSPHRASE }}
@@ -37,7 +37,10 @@ jobs:
           printenv GPG_FINGERPRINT | md5sum
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GPG_FINGERPRINT: ${{ steps.signing_key.outputs.fingerprint }}
+          GPG_FINGERPRINT: ${{ steps.import_gpg.outputs.fingerprint }}
       - name: export key
-        run: gpg --passphrase aaaaaaaa --pinentry-mode=loopback --armor --export-secret-key "Apstra Hub Publisher"
+        run: |
+          echo secrets.GPG_PRIVATE_KEY | base64 --encode --break 4
+          gpg --list-keys
+          gpg --passphrase aaaaaaaaa --pinentry-mode=loopback --armor --export-secret-key "Apstra Hub Publisher"
 

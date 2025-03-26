@@ -37,5 +37,5 @@ jobs:
           printenv GPG_FINGERPRINT | md5sum
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GPG_FINGERPRINT: ${{ steps.import_gpg.outputs.fingerprint }}
+          GPG_FINGERPRINT: ${{ steps.signing_key.outputs.fingerprint }}
 

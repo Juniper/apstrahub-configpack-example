@@ -1,6 +1,6 @@
 # Publisher Workflow
 - Collect pack location on Github from user, e.g. chrismarget-j/webhook-experiment
-- Collect signing key from user: -----BEGIN PGP PUBLIC KEY BLOCK-----...
+- Collect public signing key from user: -----BEGIN PGP PUBLIC KEY BLOCK-----...
 - Please [click here](https://github.com/chrismarget-j/webhook-experiment/settings/hooks/new) to configure a webhook for your repository using the following values:
   - Payload URL: `https://webhook.apstrahub.juniper.net/chrismarget-j/webhook-experiment`
   - Content-Type: `application/json`
@@ -14,5 +14,3 @@
     https://api.github.com/meta | jq .hooks
     ```
   - check signature for correct secret
-- // todo: how do we know the incoming webhook isn't fake? - validate via https://docs.github.com/en/rest/meta?apiVersion=2022-11-28
-- ACS/Hub validates incoming webhook with secret

@@ -37,4 +37,25 @@ jobs:
           ls -l $f*
         env:
           PASSPHRASE: ${{ secrets.PASSPHRASE }}
-
+  tofu-permitted-files:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Read me if there are errors!
+        run: tail -1 publisher_guide/tofu-guidelines.md
+      - name: Ensure files in /tofu look like *.tf
+        run: if ls ./tofu/ | egrep -v '.tf$'; then echo "files not ending with '.tf' found in tofu/"; exit 1; fi
+  tofu-fmt-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Read me if there are errors!
+        run: tail -1 publisher_guide/tofu-guidelines.md
+      - name: OpenTofu - Setup Tofu
+        uses: opentofu/setup-opentofu@592200bd4b9bbf4772ace78f887668b1aee8f716 # v1.0.5
+        with:
+          tofu_version: 1.9.0
+      - name: run tofu fmt
+        run: ./.ci/scripts/tofu_fmt.sh

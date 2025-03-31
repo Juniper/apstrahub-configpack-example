@@ -5,7 +5,8 @@
 #  SPDX-License-Identifier: MIT
 
 set -euf -o pipefail
-set -x
+
+BUILD_DIR=/tmp/build
 
 if ! [[ "$GITHUB_REF_TYPE" == "tag" ]]
 then
@@ -29,12 +30,13 @@ TMPDIR=$(mktemp -d)
 [ -d docs ] && cp -r docs $TMPDIR
 [ -d tofu ] && cp -r tofu $TMPDIR
 
-BUILD_DIR=/tmp/build
-mkdir "$BUILD_DIR"
+mkdir -p "$BUILD_DIR"
 
 ZIP_FILE_NAME="$BUILD_DIR/${GITHUB_REPOSITORY/\//__}__${GITHUB_REF_NAME}.zip"
-(cd "$TMPDIR"; ls -l; zip -r "$ZIP_FILE_NAME" .)
-
-ls -l "${BUILD_DIR}/"
+(cd "$TMPDIR"; zip -r "$ZIP_FILE_NAME" .)
 
 echo "ZIP_FILE_NAME=${ZIP_FILE_NAME}" >> "$GITHUB_ENV"
+
+echo "contents of $BUILD_DIR"
+ls -l "$BUILD_DIR"
+

@@ -18,14 +18,13 @@ then
   exit 2
 fi
 
-SIG_FILE_NAME="${ZIP_FILE_NAME}.sig2"
-gpg -k
-ls -l $(dirname $ZIP_FILE_NAME)
-#ls -l "$ZIP_FILE_NAME"
-#ls -l "$SIG_FILE_NAME"
+SIG_FILE_NAME="${ZIP_FILE_NAME}.sig"
 gpg --no-tty --local-user "$FINGERPRINT" --passphrase "$PASSPHRASE" --pinentry-mode=loopback --output "$SIG_FILE_NAME" --detach-sig "$ZIP_FILE_NAME"
-#gpg --output "$SIG_FILE_NAME" --detach-sig "$ZIP_FILE_NAME"
 ls -l "$SIG_FILE_NAME"
 ls -l "$ZIP_FILE_NAME"
 
 echo "SIG_FILE_NAME=${SIG_FILE_NAME}" >> "$GITHUB_ENV"
+
+ZIP_DIR="$(dirname "$ZIP_FILE_NAME")"
+echo "contents of $ZIP_DIR"
+ls -l "$ZIP_DIR"

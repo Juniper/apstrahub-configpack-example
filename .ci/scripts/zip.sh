@@ -5,6 +5,7 @@
 #  SPDX-License-Identifier: MIT
 
 set -euf -o pipefail
+set -x
 
 if ! [[ "$GITHUB_REF_TYPE" == "tag" ]]
 then
@@ -31,6 +32,6 @@ TMPDIR=$(mktemp -d)
 ZIP_FILE_NAME="${GITHUB_REPOSITORY/\//__}__${GITHUB_REF_NAME}.zip"
 
 mkdir /tmp/build
-(cd "$TMPDIR"; zip "/tmp/build/$ZIP_FILE_NAME" *)
+(cd "$TMPDIR"; ls -l; zip "/tmp/build/$ZIP_FILE_NAME" *)
 
 ls -l /tmp/build

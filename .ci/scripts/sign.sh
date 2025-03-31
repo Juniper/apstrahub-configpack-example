@@ -14,6 +14,8 @@ then
 fi
 
 SIG_FILE_NAME="${ZIP_FILE_NAME}.sig"
-gpg --output "$SIG_FILE_NAME" --detach-sig "$ZIP_FILE_NAME"
+echo gpg --output "$SIG_FILE_NAME" --detach-sig "$ZIP_FILE_NAME"
+ls -l "$SIG_FILE_NAME"
+ls -l "$ZIP_FILE_NAME"
 
 echo "SIG_FILE_NAME=${SIG_FILE_NAME}" >> "$GITHUB_ENV"

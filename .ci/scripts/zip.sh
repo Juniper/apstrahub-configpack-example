@@ -6,6 +6,20 @@
 
 set -euf -o pipefail
 
+if ! [[ "$GITHUB_REF_TYPE" == "tag" ]]
+then
+  echo "GITHUB_REF_TYPE is $GITHUB_REF_TYPE"
+  echo "not generating a release"
+  exit 1
+fi
+
+if ! [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+then
+  echo "tag is $GITHUB_REF_NAME"
+  echo "not generating a release"
+  exit 2
+fi
+
 TMPDIR=$(mktemp -d)
 
 [ -e LICENSE ] && cp LICENSE $TMPDIR
@@ -14,8 +28,9 @@ TMPDIR=$(mktemp -d)
 [ -d docs ] && cp -r docs $TMPDIR
 [ -d tofu ] && cp -r tofu $TMPDIR
 
-ZIP_FILE_NAME="${$GITHUB_REPOSITORY/\//__}__${GITHUB_REF_NAME}.zip"
+ZIP_FILE_NAME="${GITHUB_REPOSITORY/\//__}__${GITHUB_REF_NAME}.zip"
 
-(cd "$TMPDIR"; zip "$ZIP_FILE_NAME" *)
+mkdir /tmp/build
+(cd "$TMPDIR"; zip "/tmp/build/$ZIP_FILE_NAME" *)
 
-ls -l "${ZIP_FILE_NAME}"
+ls -l /tmp/build

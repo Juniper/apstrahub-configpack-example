@@ -7,7 +7,7 @@
 set -euf -o pipefail
 set -x
 
-if [ -n "$ZIP_FILE_NAME" ]
+if [ -z "$ZIP_FILE_NAME" ]
 then
   echo "env ZIP_FILE_NAME is empty"
   exit 1

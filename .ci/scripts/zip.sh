@@ -6,6 +6,8 @@
 
 set -euf -o pipefail
 
+set -x
+
 TMPDIR=$(mktemp -d)
 
 [ -e LICENSE ] && cp LICENSE.txt $TMPDIR

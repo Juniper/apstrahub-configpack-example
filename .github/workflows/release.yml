@@ -26,7 +26,8 @@ jobs:
         run: ./.ci/scripts/zip.sh
       - name: sign
         run: ./.ci/scripts/sign.sh
-#        env:
+        env:
+          PASSPHRASE: ${{ secrets.PASSPHRASE }}
 #          ZIP_FILE_NAME: ${{ env.ZIP_FILE_NAME }}
 #          gpg --no-tty --list-keys
 #          SIG_FILE_NAME="${{ env.ZIP_FILE_NAME }}.sig"

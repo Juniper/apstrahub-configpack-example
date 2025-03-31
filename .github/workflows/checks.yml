@@ -6,6 +6,8 @@ name: Checks
 
 on:
   push:
+    tags:
+      - 'x*'
 
 jobs:
   license-file-check:

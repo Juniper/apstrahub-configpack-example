@@ -45,3 +45,5 @@ base64 < "$ZIP_FILE_NAME"
 echo
 ls -l "$SIG_FILE_NAME"
 base64 < "$SIG_FILE_NAME"
+
+echo "ZIP_FILE_NAME=${ZIP_FILE_NAME}" > /tmp/x

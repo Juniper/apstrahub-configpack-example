@@ -29,10 +29,12 @@ TMPDIR=$(mktemp -d)
 [ -d docs ] && cp -r docs $TMPDIR
 [ -d tofu ] && cp -r tofu $TMPDIR
 
-mkdir /tmp/build
-ZIP_FILE_NAME="/tmp/build/${GITHUB_REPOSITORY/\//__}__${GITHUB_REF_NAME}.zip"
+BUILD_DIR=/tmp/build
+mkdir "$BUILD_DIR"
+ZIP_FILE_NAME="$BUILD_DIR/${GITHUB_REPOSITORY/\//__}__${GITHUB_REF_NAME}.zip"
 
 (cd "$TMPDIR"; ls -l; zip -r "$ZIP_FILE_NAME" .)
-unzip -t "$ZIP_FILE_NAME"
 
-ls -l /tmp/build
+gpg --sign "$ZIP_FILE_NAME"
+
+ls -l "$BUILD_DIR"

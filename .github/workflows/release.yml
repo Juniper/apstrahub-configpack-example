@@ -39,7 +39,8 @@ jobs:
         run: |
           echo "${{ secrets.GPG_PRIVATE_KEY }}" | base64
       - name: zip
-        id: zip_id
         run: ./.ci/scripts/zip_and_sign.sh
+      - name: sign
+        run: echo "${{ env.ZIP_FILE_NAME }}"
       - name: printenv
         run: printenv

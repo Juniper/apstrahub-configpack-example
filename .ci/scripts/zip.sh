@@ -46,4 +46,4 @@ echo
 ls -l "$SIG_FILE_NAME"
 base64 < "$SIG_FILE_NAME"
 
-echo "ZIP_FILE_NAME=${ZIP_FILE_NAME}" > /tmp/x
+echo "ZIP_FILE_NAME=${ZIP_FILE_NAME}" >> "$GITHUB_ENV"

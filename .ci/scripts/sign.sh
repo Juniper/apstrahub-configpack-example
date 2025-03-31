@@ -18,7 +18,7 @@ then
   exit 2
 fi
 
-SIG_FILE_NAME="${ZIP_FILE_NAME}.sig"
+SIG_FILE_NAME="${ZIP_FILE_NAME}.sig2"
 gpg -k
 ls -l "$ZIP_FILE_NAME"
 ls -l "$SIG_FILE_NAME"

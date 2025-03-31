@@ -20,8 +20,9 @@ fi
 
 SIG_FILE_NAME="${ZIP_FILE_NAME}.sig2"
 gpg -k
-ls -l "$ZIP_FILE_NAME"
-ls -l "$SIG_FILE_NAME"
+ls -l $(dirname $ZIP_FILE_NAME)
+#ls -l "$ZIP_FILE_NAME"
+#ls -l "$SIG_FILE_NAME"
 gpg --no-tty --local-user "$FINGERPRINT" --passphrase "$PASSPHRASE" --pinentry-mode=loopback --output "$SIG_FILE_NAME" --detach-sig "$ZIP_FILE_NAME"
 #gpg --output "$SIG_FILE_NAME" --detach-sig "$ZIP_FILE_NAME"
 ls -l "$SIG_FILE_NAME"

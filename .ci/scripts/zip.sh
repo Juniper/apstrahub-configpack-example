@@ -6,11 +6,9 @@
 
 set -euf -o pipefail
 
-set -x
-
 TMPDIR=$(mktemp -d)
 
-[ -e LICENSE ] && cp LICENSE.txt $TMPDIR
+[ -e LICENSE ] && cp LICENSE $TMPDIR
 [ -e LICENSE.txt ] && cp LICENSE.txt $TMPDIR
 [ -e README.md ] && cp README.md $TMPDIR
 [ -d docs ] && cp -r docs $TMPDIR

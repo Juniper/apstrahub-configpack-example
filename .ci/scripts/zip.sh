@@ -14,6 +14,8 @@ TMPDIR=$(mktemp -d)
 [ -d docs ] && cp -r docs $TMPDIR
 [ -d tofu ] && cp -r tofu $TMPDIR
 
-(cd "$TMPDIR"; zip foo.zip LICENSE.txt README.md docs tofu)
+ZIP_FILE_NAME="${$GITHUB_REPOSITORY/\//__}__${GITHUB_REF_NAME}.zip"
 
-ls -l "$TMPDIR/foo.zip"
+(cd "$TMPDIR"; zip "$ZIP_FILE_NAME" *)
+
+ls -l "${ZIP_FILE_NAME}"

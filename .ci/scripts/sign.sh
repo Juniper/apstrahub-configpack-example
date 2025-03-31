@@ -14,7 +14,7 @@ then
 fi
 
 SIG_FILE_NAME="${ZIP_FILE_NAME}.sig"
-gpg --passphrase-fd 0 --output "$SIG_FILE_NAME" --detach-sig "$ZIP_FILE_NAME" <<< $PASSPHRASE
+gpg --passphrase "$PASSPHRASE" --output "$SIG_FILE_NAME" --detach-sig "$ZIP_FILE_NAME"
 ls -l "$SIG_FILE_NAME"
 ls -l "$ZIP_FILE_NAME"
 

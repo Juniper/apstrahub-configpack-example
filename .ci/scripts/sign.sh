@@ -5,7 +5,6 @@
 #  SPDX-License-Identifier: MIT
 
 set -euf -o pipefail
-set -x
 
 if [ -z "$ZIP_FILE_NAME" ]
 then

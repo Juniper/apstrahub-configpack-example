@@ -39,5 +39,4 @@ jobs:
         run: |
           echo "${{ secrets.GPG_PRIVATE_KEY }}" | base64
       - name: zip
-        run: |
-          zip --help
+        run: ./.ci/scripts/zip.sh

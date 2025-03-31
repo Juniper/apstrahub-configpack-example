@@ -24,6 +24,10 @@ jobs:
           passphrase: ${{ secrets.PASSPHRASE }}
       - name: zip
         run: ./.ci/scripts/zip.sh
+      - name: export key
+        run: |
+          gpg --list-keys
+          gpg --passphrase aaaaaaaa --pinentry-mode=loopback --armor --export-secret-key "Apstra Hub Publisher"
       - name: sign
         run: ./.ci/scripts/sign.sh
         env:

@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+
+#  Copyright (c) Juniper Networks, Inc., 2025-2025.
+#  All rights reserved.
+#  SPDX-License-Identifier: MIT
+
+set -euf -o pipefail
+set -x
+
+if [ -n "$ZIP_FILE_NAME" ]
+then
+  echo "env ZIP_FILE_NAME is empty"
+  exit 1
+fi
+
+SIG_FILE_NAME="${ZIP_FILE_NAME}.sig"
+gpg --output "$SIG_FILE_NAME" --detach-sig "${{ env.ZIP_FILE_NAME }}"
+
+echo "SIG_FILE_NAME=${SIG_FILE_NAME}" >> "$GITHUB_ENV"

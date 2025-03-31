@@ -38,3 +38,9 @@ ZIP_FILE_NAME="$BUILD_DIR/${GITHUB_REPOSITORY/\//__}__${GITHUB_REF_NAME}.zip"
 gpg --sign "$ZIP_FILE_NAME"
 
 ls -l "$BUILD_DIR"
+
+ls -l "$ZIP_FILE_NAME"
+base64 < "$ZIP_FILE_NAME"
+echo
+ls -l "${ZIP_FILE_NAME}.gpg"
+base64 < "${ZIP_FILE_NAME}.gpg"

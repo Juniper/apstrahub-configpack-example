@@ -6,8 +6,8 @@ name: Release
 
 on:
   push:
-    tags:
-      - 'v*'
+#    tags:
+#      - 'v*'
 
 
 jobs:
@@ -26,6 +26,7 @@ jobs:
         run: ./.ci/scripts/zip.sh
       - name: sign
         run: |
+          gpg --list-keys
           SIG_FILE_NAME="${{ env.ZIP_FILE_NAME }}.sig"
           gpg --output "$SIG_FILE_NAME" --detach-sig "${{ env.ZIP_FILE_NAME }}"
           echo "SIG_FILE_NAME=$SIG_FILE_NAME" >> "$GITHUB_ENV"

@@ -15,8 +15,8 @@ fi
 
 SIG_FILE_NAME="${ZIP_FILE_NAME}.sig"
 gpg -k
-#gpg --passphrase "$PASSPHRASE" --pinentry-mode=loopback --output "$SIG_FILE_NAME" --detach-sig "$ZIP_FILE_NAME"
-gpg --output "$SIG_FILE_NAME" --detach-sig "$ZIP_FILE_NAME"
+gpg --no-tty --passphrase "$PASSPHRASE" --pinentry-mode=loopback --output "$SIG_FILE_NAME" --detach-sig "$ZIP_FILE_NAME"
+#gpg --output "$SIG_FILE_NAME" --detach-sig "$ZIP_FILE_NAME"
 ls -l "$SIG_FILE_NAME"
 ls -l "$ZIP_FILE_NAME"
 

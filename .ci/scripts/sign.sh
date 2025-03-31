@@ -6,6 +6,8 @@
 
 set -euf -o pipefail
 
+echo FINGERPRINT: $FINGERPRINT
+
 if [ -z "$ZIP_FILE_NAME" ]
 then
   echo "env ZIP_FILE_NAME is empty"

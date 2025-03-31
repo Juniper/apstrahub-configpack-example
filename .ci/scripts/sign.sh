@@ -6,11 +6,11 @@
 
 set -euf -o pipefail
 
-if [ -z "$FINGERPRINT" ]
-then
-  echo "env FINGERPRINT is empty"
-  exit 1
-fi
+#if [ -z "$FINGERPRINT" ]
+#then
+#  echo "env FINGERPRINT is empty"
+#  exit 1
+#fi
 
 if [ -z "$ZIP_FILE_NAME" ]
 then

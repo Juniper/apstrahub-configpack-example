@@ -32,7 +32,7 @@ jobs:
       - name: sign
         run: ./.ci/scripts/sign.sh
         env:
-          FINGERPRINT: ${{ import_gpg.fingerprint }}
+          FINGERPRINT: ${{ steps.import_gpg.outputs.fingerprint }}
           PASSPHRASE: ${{ secrets.PASSPHRASE }}
 #          ZIP_FILE_NAME: ${{ env.ZIP_FILE_NAME }}
 #          gpg --no-tty --list-keys

@@ -35,15 +35,6 @@ mkdir "$BUILD_DIR"
 ZIP_FILE_NAME="$BUILD_DIR/${GITHUB_REPOSITORY/\//__}__${GITHUB_REF_NAME}.zip"
 (cd "$TMPDIR"; ls -l; zip -r "$ZIP_FILE_NAME" .)
 
-SIG_FILE_NAME="${ZIP_FILE_NAME}.sig"
-gpg --output "$SIG_FILE_NAME" --detach-sig "$ZIP_FILE_NAME"
-
-ls -l "$BUILD_DIR"
-
-ls -l "$ZIP_FILE_NAME"
-base64 < "$ZIP_FILE_NAME"
-echo
-ls -l "$SIG_FILE_NAME"
-base64 < "$SIG_FILE_NAME"
+ls -l "${BUILD_DIR}/"
 
 echo "ZIP_FILE_NAME=${ZIP_FILE_NAME}" >> "$GITHUB_ENV"

@@ -20,3 +20,9 @@ This repository contains an authoring guide and example of publishing a configur
   - check signature for correct secret
 - // todo: how do we know the incoming webhook isn't fake? - validate via https://docs.github.com/en/rest/meta?apiVersion=2022-11-28
 - ACS/Hub validates incoming webhook with secret
+
+# Test of markdown embedding
+
+<!--include:../docs/README.md-->
+
+# Some other topic

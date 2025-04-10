@@ -35,6 +35,3 @@ jobs:
           files: |
             ${{ env.ZIP_FILE_NAME }}
             ${{ env.SIG_FILE_NAME }}
-      - name: printenv
-        run: printenv
-

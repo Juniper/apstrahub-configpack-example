@@ -35,6 +35,3 @@ The easiest way to add the license is to use the _Add file_ -> _+ Create new fil
 at the top of the repository root in the GitHub web UI. Type `LICENSE` in the filename box.
 A _Choose a license template_ button will appear. Click it, select the MIT license, click 
 _Review and submit_ and then _Commit changes_.
-
-The canonical location of this file is:
-https://github.com/chrismarget-j/config-pack-example/blob/main/publisher_guide/license.md

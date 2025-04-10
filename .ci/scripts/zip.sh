@@ -27,7 +27,7 @@ TMPDIR=$(mktemp -d)
 [ -e LICENSE ] && cp LICENSE $TMPDIR
 [ -e LICENSE.txt ] && cp LICENSE.txt $TMPDIR
 [ -e pack/README.md ] && cp pack/README.md $TMPDIR
-[ -d pack/tofu ] && mkdir ${TMPDIR}/tofu && cp -r pack/tofu $TMPDIR/tofu
+[ -d pack/tofu ] && cp -r pack/tofu $TMPDIR
 
 mkdir -p "$BUILD_DIR"
 

@@ -77,3 +77,5 @@ project.
 
 [up](../)  
 [<- previous](./01_create.md) | [next ->](./03_pack_payload.md)
+
+<!-- The cannonical location of this file is:  https://github.com/chrismarget-j/apstra-hub-config-pack-example/blob/main/publisher_guide/02_signing_key.md -->

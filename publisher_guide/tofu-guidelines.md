@@ -20,3 +20,5 @@ The following OpenTofu configuration guidelines must be followed for a pack to b
 - No `provider` blocks are permitted.
 - No `provisioner` blocks are permitted within `resource` blocks.
 - Tofu functions which reference the local filesystem are not permitted.
+
+<!-- The cannonical location of this file is: https://github.com/chrismarget-j/apstra-hub-config-pack-example/blob/main/publisher_guide/tofu-guidelines.md -->

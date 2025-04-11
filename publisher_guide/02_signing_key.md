@@ -5,15 +5,6 @@
 
 ---
 
-<p align="left"> <a href="./01_create.md"> <- previous </a></p>
-<p align="right"> <a href="./03_pack_payload.md"> next -> </a></p>
-
-| left | right |
-|:-----|------:|
-
-
----
-
 Apstra Hub Configuration Packs must be signed using a key known to Apstra Hub.
 
 The public component of the signing key will be shared with Apstra Hub when registering the pack

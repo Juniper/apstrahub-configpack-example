@@ -2,8 +2,9 @@
 
 This repository is an example of an Apstra Hub Configuration Pack.
 
-Pack authors are encouraged to use this repository as a starting point for their own projects because it contains
-the structure, scripts, and GitHub Actions workflows required to release a Pack on Apstra Hub.
+Pack authors are encouraged to use this repository as a starting point for their own Config Packs
+because it contains the structure, scripts, and GitHub Actions workflows required to release a Pack
+on Apstra Hub.
 
 ### Publisher Workflow
 

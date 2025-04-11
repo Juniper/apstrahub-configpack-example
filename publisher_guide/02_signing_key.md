@@ -35,21 +35,20 @@ gpg --batch --passphrase "" --quick-gen-key "$key_user_id" rsa4096 sign none
 ```
 
 ## Export the GPG public key for Apstra Hub
-Using the same key _user-id_ as above, export the public key for use by Apstra Hub. We'll share the
-contents of `public_key.txt` when registering the pack for distribution by Apstra Hub:
-
+Using the same key _user-id_ as above, export the public key for use by Apstra Hub:
 ```shell
 key_user_id="Apstra Hub Publisher"
 gpg --output public_key.txt --armor --export "$key_user_id"
 ```
+We'll share the contents of `public_key.txt` when registering the pack for distribution by Apstra Hub.
 
 ## Export the GPG secret key for signing within GitHub Actions
-Using the same key _user-id_ as above, export the secret key for use within GitHub Actions. We'll save
-the contents of `secret_key.txt` as a GitHub Actions Secret:
+Using the same key _user-id_ as above, export the secret key for use within GitHub Actions:
 ```shell
 key_user_id="Apstra Hub Publisher"
 gpg --output secret_key.txt --armor --export-secret-key "$key_user_id"
 ```
+We'll be saving the contents of `secret_key.txt` as a GitHub Actions Secret in a moment.
 
 ## Delete the signing key from the local system (optional)
 ```shell
@@ -59,12 +58,12 @@ fingerprint=$(gpg --show-keys --with-colons public_key.txt | awk -F: '/fpr:/{pri
 gpg --delete-secret-and-public-key --batch --yes "$fingerprint"
 ```
 
-At this point, you should have two files: `public_key.txt` and `secret_key.txt`. The public key is
-not sensitive, and must be shared with Apstra Hub for validation of your pack artifacts. The secret
-key _is sensitive_, and will be used within a GitHub Actions workflow to sign releases of the
-project.
-
 ## Add the private key to GitHub Actions
+At this point, you should have two files: `public_key.txt` and `secret_key.txt`. The public key is
+not sensitive, and must be shared with Apstra Hub when registering your pack for distribution. Apstra
+Hub will use it to validate of your pack artifacts. The secret key _is sensitive_, and will be used
+only within a GitHub Actions workflow to sign pack artifacts when creating a release.
+
 - Within the GitHub repository's web UI, select _Settings_ -> _Secrets and variables_ -> _Actions_.
 - On the _Secrets_ tab, press the _New repository secret_ button.
 - The secret must be named `GPG_PRIVATE_KEY`

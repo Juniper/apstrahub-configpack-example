@@ -36,4 +36,4 @@ at the top of the repository root in the GitHub web UI. Type `LICENSE` in the fi
 A _Choose a license template_ button will appear. Click it, select the MIT license, click 
 _Review and submit_ and then _Commit changes_.
 
-<!-- The canonical location of this file is: https://github.com/chrismarget-j/apstra-hub-config-pack-example/blob/main/publisher_guide/license.md -->
+<!-- The canonical location of this file is: https://github.com/chrismarget-j/apstrahub-configpack-example/blob/main/publisher_guide/license.md -->

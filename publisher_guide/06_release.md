@@ -1,6 +1,6 @@
 # Create a Release
 
-[up](../)  
+[up](../README.md)  
 [<- previous](./04_update_readme.md) | next ->
 
 ---
@@ -17,5 +17,5 @@ be "unlisted". They will not appear in search results on Apstra Hub.
 
 ---
 
-[up](../)  
+[up](../README.md)  
 [<- previous](./04_update_readme.md) | next ->

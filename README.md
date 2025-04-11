@@ -1,4 +1,4 @@
-# apstra-hub-config-pack-example
+# apstrahub-configpack-example
 
 This repository is an example of an Apstra Hub Configuration Pack.
 

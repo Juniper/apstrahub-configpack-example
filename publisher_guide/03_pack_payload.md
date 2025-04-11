@@ -1,6 +1,6 @@
 # Pack Payload
 
-[up](../)  
+[up](../README.md)  
 [<- previous](./02_signing_key.md) | [next ->](./04_update_readme.md)
 
 ---
@@ -48,5 +48,5 @@ supported_apstra_versions:
 
 ---
 
-[up](../)  
+[up](../README.md)  
 [<- previous](./02_signing_key.md) | [next ->](./04_update_readme.md)

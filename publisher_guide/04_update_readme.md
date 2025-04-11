@@ -1,6 +1,6 @@
 # Update the README
 
-[up](../)  
+[up](../README.md)  
 [<- previous](./03_pack_payload.md) | [next ->](./05_register.md)
 
 ---
@@ -17,5 +17,5 @@ It would also be reasonable to remove the `publisher_guide/` directory at this t
 
 ---
 
-[up](../)  
+[up](../README.md)  
 [<- previous](./03_pack_payload.md) | [next ->](./05_register.md)

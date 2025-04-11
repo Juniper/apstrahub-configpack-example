@@ -1,6 +1,6 @@
 # Register the Pack with Apstra Hub
 
-[up](../)  
+[up](../README.md)  
 [<- previous](./04_update_readme.md) | [next ->](./06_release.md)
 
 ---
@@ -12,5 +12,5 @@ a unique URL at Apstra Hub, uses a secret specified by Apstra Hub, and triggers 
 
 ---
 
-[up](../)  
+[up](../README.md)  
 [<- previous](./04_update_readme.md) | [next ->](./06_release.md)

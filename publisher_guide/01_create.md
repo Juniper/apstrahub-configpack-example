@@ -13,6 +13,8 @@ Begin the process of creating a new repository based on this one by by clicking 
 
 The name you select for the new repository must begin with `apstrahub-configpack-`.
 
+The new repository must be public. 
+
 ---
 
 [up](../README.md)  

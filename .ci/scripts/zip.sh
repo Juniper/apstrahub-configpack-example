@@ -27,6 +27,7 @@ TMPDIR=$(mktemp -d)
 [ -e LICENSE ] && cp LICENSE $TMPDIR
 [ -e LICENSE.txt ] && cp LICENSE.txt $TMPDIR
 [ -e pack/README.md ] && cp pack/README.md $TMPDIR
+[ -e pack/manifest.yml ] && cp -r pack/manifest.yml $TMPDIR
 [ -d pack/tofu ] && cp -r pack/tofu $TMPDIR
 
 mkdir -p "$BUILD_DIR"

@@ -14,7 +14,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - name: Read me if there are errors!
-        run: tail -1 publisher_guide/license.md
+        run: echo "errors in this section might be resolved by reviewing https://github.com/chrismarget-j/apstrahub-configpack-example/blob/main/publisher_guide/license.md"
       - name: Check license headers
         run: ./.ci/scripts/check_license.sh
   signing-key-check:
@@ -23,7 +23,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - name: Read me if there are errors!
-        run: tail -1 publisher_guide/02_signing_key.md
+        run: echo "errors in this section might be resolved by reviewing https://github.com/chrismarget-j/apstrahub-configpack-example/blob/main/publisher_guide/02_signing_key.md"
       - name: Import signing key
         uses: crazy-max/ghaction-import-gpg@cb9bde2e2525e640591a934b1fd28eef1dcaf5e5 # v6.2.0
         id: import_gpg
@@ -44,7 +44,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - name: Read me if there are errors!
-        run: tail -1 publisher_guide/tofu-guidelines.md
+        run: echo "errors in this section might be resolved by reviewing https://github.com/chrismarget-j/apstrahub-configpack-example/blob/main/publisher_guide/tofu-guidelines.md"
       - name: Ensure files in pack/tofu look like *.tf
         run: if ls -a pack/tofu | egrep -v '^\.{1,2}$|\.tf$'; then echo "files not ending with '.tf' found in pack/tofu/"; exit 1; fi
   tofu-fmt-check:
@@ -53,7 +53,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - name: Read me if there are errors!
-        run: tail -1 publisher_guide/tofu-guidelines.md
+        run: echo "errors in this section might be resolved by reviewing https://github.com/chrismarget-j/apstrahub-configpack-example/blob/main/publisher_guide/tofu-guidelines.md"
       - name: OpenTofu - Setup Tofu
         uses: opentofu/setup-opentofu@592200bd4b9bbf4772ace78f887668b1aee8f716 # v1.0.5
         with:

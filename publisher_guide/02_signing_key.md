@@ -76,5 +76,3 @@ only within a GitHub Actions workflow to sign pack artifacts when creating a rel
 
 [up](../README.md)  
 [<- previous](./01_create.md) | [next ->](./03_pack_payload.md)
-
-<!-- The cannonical location of this file is:  https://github.com/chrismarget-j/apstrahub-configpack-example/blob/main/publisher_guide/02_signing_key.md -->

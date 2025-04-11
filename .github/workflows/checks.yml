@@ -33,6 +33,7 @@ jobs:
       - name: Sign test file
         run: |
           f=$(mktemp)
+          dd if=/dev/urandom of=$f count=1
           gpg --default-key ${{ steps.import_gpg.outputs.fingerprint }} --passphrase-fd 0 --pinentry-mode=loopback --sign $f <<< $PASSPHRASE
           ls -l $f*
         env:
@@ -44,8 +45,8 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - name: Read me if there are errors!
         run: tail -1 publisher_guide/tofu-guidelines.md
-      - name: Ensure files in /tofu look like *.tf
-        run: if ls ./tofu/ | egrep -v '.tf$'; then echo "files not ending with '.tf' found in tofu/"; exit 1; fi
+      - name: Ensure files in pack/tofu look like *.tf
+        run: if ls -a pack/tofu | egrep -v '^\.{1,2}$|\.tf$'; then echo "files not ending with '.tf' found in pack/tofu/"; exit 1; fi
   tofu-fmt-check:
     runs-on: ubuntu-latest
     steps:

@@ -46,7 +46,7 @@ jobs:
       - name: Read me if there are errors!
         run: echo "errors in this section might be resolved by reviewing https://github.com/chrismarget-j/apstrahub-configpack-example/blob/main/publisher_guide/tofu-guidelines.md"
       - name: Ensure files in pack/tofu look like *.tf
-        run: if ls -a pack/tofu | egrep -v '^\.{1,2}$|\.tf$'; then echo "files not ending with '.tf' found in pack/tofu/"; exit 1; fi
+        run: [ "$(find pack/tofu -type f \! -name '*.tf')" != "" ]
   tofu-fmt-check:
     runs-on: ubuntu-latest
     steps:

@@ -46,7 +46,7 @@ jobs:
       - name: Read me if there are errors!
         run: echo "errors in this section might be resolved by reviewing https://github.com/chrismarget-j/apstrahub-configpack-example/blob/main/publisher_guide/tofu-guidelines.md"
       - name: Ensure files in pack/tofu look like *.tf
-        run: [ "$(find pack/tofu -type f \! -name '*.tf')" != "" ]
+        run: .ci/scripts/non_tofu_files.sh pack/tofu
   tofu-fmt-check:
     runs-on: ubuntu-latest
     steps:

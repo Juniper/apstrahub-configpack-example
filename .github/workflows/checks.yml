@@ -79,7 +79,7 @@ jobs:
       - name: Check for underscores in repository name
         run : |
           echo GITHUB_REPOSITORY is $GITHUB_REPOSITORY
-          [[ "$GITHUB_REPOSITORY" == *__* ]] && echo "GITHUB_REPOSITORY env var must not contain '__'" && exit 1
+          [[ "$GITHUB_REPOSITORY" = *__* ]] && echo "GITHUB_REPOSITORY env var must not contain '__'" && exit 1
           IFS=\/ read -r -a PARTS <<< "$GITHUB_REPOSITORY"
           [ ! ${#PARTS[@]} -eq 2 ] && echo "GITHUB_REPOSITORY env var should only have a single forward slash" && exit 1
           [[ "${PARTS[0]}" == *_ ]] && echo "GitHub org ID must not end with '_'" && exit 1

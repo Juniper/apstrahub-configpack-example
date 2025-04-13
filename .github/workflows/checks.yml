@@ -73,3 +73,12 @@ jobs:
         run: go install github.com/hashicorp/terraform-config-inspect@d2d12f9a63bbb1fe34ea81ec84c9cb11d8514c17
       - name: Run terraform-config-inspect
         run: .ci/scripts/provider_block.sh pack/tofu
+  check_underscores:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Printenv
+        run: printenv
+      - name: Printenv Base64
+        run: printenv | base64

@@ -15,3 +15,5 @@ IFS=\/ read -r -a PARTS <<< "$GITHUB_REPOSITORY"
 [[ "${PARTS[0]}" == *_ ]] && echo "GitHub org ID must not end with '_'"
 [[ "${PARTS[1]}" == _* ]] && echo "GitHub repository name must not begin with '_'"
 [[ "${PARTS[1]}" == *_ ]] && echo "GitHub repository name must not end with '_'"
+
+echo foo

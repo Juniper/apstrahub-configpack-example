@@ -15,7 +15,7 @@ The name you select for the new repository must be prefixed with `apstrahub-conf
 prefix and render the remainder of the name as the pack title. In the pack title, _hyphens_ will be replaced with
 _space_, and _double hyphen_ will be replaced with _hyphen_.
 
-For example, `apstra-config-pack-IPv4--IPv6-Rules` will be rendered in ApstraHub as _IPv4-IPv6 Rules_.
+For example, `apstrahub-configpack-IPv4--IPv6-Rules` will be rendered in ApstraHub as _IPv4-IPv6 Rules_.
 
 The new repository must be public. 
 

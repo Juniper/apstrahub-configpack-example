@@ -6,8 +6,6 @@
 
 set -euf -o pipefail
 
-BUILD_DIR=/tmp/build
-
 if ! [[ "$GITHUB_REF_TYPE" == "tag" ]]
 then
   echo "GITHUB_REF_TYPE is $GITHUB_REF_TYPE"
@@ -22,18 +20,17 @@ then
   exit 2
 fi
 
-TMPDIR=$(mktemp -d)
+BUILD_DIR=$(mktemp -d)
+TMP_DIR=$(mktemp -d)
 
-[ -e LICENSE ] && cp LICENSE $TMPDIR
-[ -e LICENSE.txt ] && cp LICENSE.txt $TMPDIR
-[ -e pack/README.md ] && cp pack/README.md $TMPDIR
-[ -e pack/manifest.yml ] && cp -r pack/manifest.yml $TMPDIR
-[ -d pack/tofu ] && cp -r pack/tofu $TMPDIR
-
-mkdir -p "$BUILD_DIR"
+[ -e LICENSE ] && cp LICENSE $TMP_DIR
+[ -e LICENSE.txt ] && cp LICENSE.txt $TMP_DIR
+[ -e pack/README.md ] && cp pack/README.md $TMP_DIR
+[ -e pack/manifest.yml ] && cp -r pack/manifest.yml $TMP_DIR
+[ -d pack/tofu ] && cp -r pack/tofu $TMP_DIR
 
 ZIP_FILE_NAME="$BUILD_DIR/${GITHUB_REPOSITORY/\//__}__${GITHUB_REF_NAME}.zip"
-(cd "$TMPDIR"; zip -r "$ZIP_FILE_NAME" .)
+(cd "$TMP_DIR"; zip -r "$ZIP_FILE_NAME" .)
 
 echo "ZIP_FILE_NAME=${ZIP_FILE_NAME}" >> "$GITHUB_ENV"
 

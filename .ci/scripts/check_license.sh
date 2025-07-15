@@ -36,7 +36,7 @@ fi
 echo LICENSE_FILE hash is okay
 
 echo PRINTENV
-printenv
+printenv | sort
 echo PRINTENV
 
 EXPECTED_COPYRIGHT_HOLDER=""

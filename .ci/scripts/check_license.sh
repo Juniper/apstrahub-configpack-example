@@ -35,13 +35,24 @@ fi
 
 echo LICENSE_FILE hash is okay
 
-if printenv GITHUB_REPOSITORY_OWNER > /dev/null
+EXPECTED_COPYRIGHT_HOLDER=""
+if printenv COPYRIGHT_HOLDER > /dev/null
 then
-  if ! egrep "^Copyright \(c\) [0-9]+ $(printenv GITHUB_REPOSITORY_OWNER)" "$LICENSE_FILE" > /dev/null
+  EXPECTED_COPYRIGHT_HOLDER=$COPYRIGHT_HOLDER
+else
+  if printenv GITHUB_REPOSITORY_OWNER > /dev/null
   then
-    echo "$LICENSE_FILE must contain a line matching: 'Copyright (c) YYYY $(printenv GITHUB_REPOSITORY_OWNER)'"
-    exit 3
+    EXPECTED_COPYRIGHT_HOLDER=GITHUB_REPOSITORY_OWNER
   fi
 fi
 
-echo LICENSE_FILE copyright header matches github repository owner
+if [ -n "$EXPECTED_COPYRIGHT_HOLDER" ]
+then
+   if ! egrep "^Copyright \(c\) [0-9]{4} ${EXPECTED_COPYRIGHT_HOLDER})$" "$LICENSE_FILE" > /dev/null
+   then
+     echo "$LICENSE_FILE must contain a line matching: 'Copyright (c) YYYY ${EXPECTED_COPYRIGHT_HOLDER}'"
+     exit 3
+   fi
+
+  echo $LICENSE_FILE copyright header matches expected value
+fi

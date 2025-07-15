@@ -35,6 +35,10 @@ fi
 
 echo LICENSE_FILE hash is okay
 
+echo PRINTENV
+printenv
+echo PRINTENV
+
 EXPECTED_COPYRIGHT_HOLDER=""
 if printenv COPYRIGHT_HOLDER > /dev/null
 then

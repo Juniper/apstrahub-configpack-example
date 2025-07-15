@@ -54,5 +54,6 @@ then
      exit 3
    fi
 
-  echo $LICENSE_FILE copyright header matches expected value
+  echo $LICENSE_FILE copyright header looks good:
+  egrep "^Copyright \(c\) [0-9]{4} ${EXPECTED_COPYRIGHT_HOLDER}$" "$LICENSE_FILE"
 fi

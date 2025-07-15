@@ -39,10 +39,12 @@ EXPECTED_COPYRIGHT_HOLDER=""
 if printenv COPYRIGHT_HOLDER > /dev/null
 then
   EXPECTED_COPYRIGHT_HOLDER=$COPYRIGHT_HOLDER
+  echo using "$COPYRIGHT_HOLDER as expected value in $LICENSE_FILE"
 else
   if printenv GITHUB_REPOSITORY_OWNER > /dev/null
   then
     EXPECTED_COPYRIGHT_HOLDER=$GITHUB_REPOSITORY_OWNER
+    echo using "$GITHUB_REPOSITORY_OWNER as expected value in $LICENSE_FILE"
   fi
 fi
 

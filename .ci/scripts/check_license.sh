@@ -48,7 +48,7 @@ fi
 
 if [ -n "$EXPECTED_COPYRIGHT_HOLDER" ]
 then
-   if ! egrep "^Copyright \(c\) [0-9]{4} ${EXPECTED_COPYRIGHT_HOLDER})$" "$LICENSE_FILE" > /dev/null
+   if ! egrep "^Copyright \(c\) [0-9]{4} ${EXPECTED_COPYRIGHT_HOLDER}$" "$LICENSE_FILE" > /dev/null
    then
      echo "$LICENSE_FILE must contain a line matching: 'Copyright (c) YYYY ${EXPECTED_COPYRIGHT_HOLDER}'"
      exit 3

@@ -17,6 +17,8 @@ jobs:
         run: echo "errors in this section might be resolved by reviewing https://github.com/chrismarget-j/apstrahub-configpack-example/blob/main/publisher_guide/license.md"
       - name: Check license headers
         run: ./.ci/scripts/check_license.sh
+        env:
+          COPYRIGHT_HOLDER: ${{ vars.COPYRIGHT_HOLDER }}
   signing-key-check:
     runs-on: ubuntu-latest
     steps:

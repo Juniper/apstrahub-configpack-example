@@ -36,7 +36,7 @@ fi
 echo LICENSE_FILE hash is okay
 
 EXPECTED_COPYRIGHT_HOLDER=""
-if printenv COPYRIGHT_HOLDER > /dev/null
+if [ -n "$COPYRIGHT_HOLDER" ]
 then
   EXPECTED_COPYRIGHT_HOLDER=$COPYRIGHT_HOLDER
   echo using "$COPYRIGHT_HOLDER as expected value in $LICENSE_FILE"

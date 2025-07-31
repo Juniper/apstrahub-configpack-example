@@ -13,9 +13,18 @@ fi
 
 TCI_JSON=$(terraform-config-inspect --json "$1")
 
-PROVIDERS=$(jq .'provider_configs' <<< "$TCI_JSON")
+while read vc
+do
+  if ! grep '~>' <<< $vc > /dev/null
+  then
+    echo "version constraint must use ~> operator"
+    exit 1
+  fi
+done <<< $(jq -r '.required_providers.apstra.version_constraints[]' <<< "$TCI_JSON")
 
-if [ "$PROVIDERS" != "null" ]; then
+PROVIDER_CONFIGS=$(jq .'provider_configs' <<< "$TCI_JSON")
+
+if [ "$PROVIDER_CONFIGS" != "null" ]; then
   echo "provider block found in $1"
   exit 3
 fi

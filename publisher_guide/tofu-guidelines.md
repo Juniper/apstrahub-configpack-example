@@ -16,7 +16,8 @@ The following OpenTofu configuration guidelines must be followed for a pack to b
     }
   }
   ```
-- Only the `Juniper/Apstra` provider may be used.
+- Only the `Juniper/apstra` provider may be used.
+- The `Juniper/Apstra` provider must use the local name `apstra`.
 - No `provider` blocks are permitted.
 - No `provisioner` blocks are permitted within `resource` blocks.
 - Tofu functions which reference the local filesystem are not permitted.

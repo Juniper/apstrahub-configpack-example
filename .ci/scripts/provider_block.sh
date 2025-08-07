@@ -15,7 +15,7 @@ TCI_JSON=$(terraform-config-inspect --json "$1")
 
 while read vc
 do
-  if ! grep '~>' <<< $vc > /dev/null
+  if ! grep '~>' <<< "$vc" > /dev/null
   then
     echo "version constraint must use ~> operator"
     exit 1
